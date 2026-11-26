@@ -1,5 +1,5 @@
 import TypeBadge from './TypeBadge'
-import { getSpriteUrl, typeInfo } from '../utils/pokemon'
+import { getSpriteUrl, typeInfo, handleSpriteError } from '../utils/pokemon'
 import { BADGE_COLORS, getFavoriteType, getRank } from '../utils/trainers'
 
 function TrainerCard({ trainer, theme, onSelectPokemon }) {
@@ -57,7 +57,7 @@ function TrainerCard({ trainer, theme, onSelectPokemon }) {
         {trainer.team.map((pokemon, index) => (
           <li key={index}>
             <button type="button" onClick={() => onSelectPokemon(pokemon.id, teamIds)}>
-              <img src={getSpriteUrl(pokemon.id, theme)} alt="" loading="lazy" />
+              <img src={getSpriteUrl(pokemon.id, theme)} alt="" loading="lazy" onError={handleSpriteError} />
               <span>{pokemon.name}</span>
             </button>
           </li>

@@ -1,5 +1,5 @@
 import TypeBadge from './TypeBadge'
-import { getSpriteUrl, formatId, mainColor, STAT_LABELS } from '../utils/pokemon'
+import { getSpriteUrl, formatId, mainColor, STAT_LABELS, handleSpriteError } from '../utils/pokemon'
 
 function PokemonCard({ pokemon, theme, onSelect }) {
   return (
@@ -7,7 +7,7 @@ function PokemonCard({ pokemon, theme, onSelect }) {
       <span className="pokemon-id">{formatId(pokemon.id)}</span>
 
       <div className="pokemon-sprite">
-        <img src={getSpriteUrl(pokemon.id, theme)} alt="" loading="lazy" />
+        <img src={getSpriteUrl(pokemon.id, theme)} alt="" loading="lazy" onError={handleSpriteError} />
       </div>
 
       <h2 className="pokemon-name">

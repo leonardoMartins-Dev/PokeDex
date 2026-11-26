@@ -25,7 +25,7 @@ export const STAT_LABELS = {
 // Maior valor base possível de um atributo, usado como 100% nas barras
 export const MAX_STAT = 255
 
-// Nome oficial em português e cor de cada tipo (as chaves são os nomes do JSON)
+// Nome oficial em português e cor de cada tipo (as chaves são os nomes vindos da API)
 export const TYPES = {
   Normal: { label: 'Normal', color: '#A8A77A' },
   Fire: { label: 'Fogo', color: '#EE8130' },
@@ -53,4 +53,13 @@ export function typeInfo(name) {
 // Cor do primeiro tipo, usada nos fundos e destaques do card e da Pokédex
 export function mainColor(pokemon) {
   return typeInfo(pokemon.types[0]?.name).color
+}
+
+// Pokémon cadastrados pela API podem não ter imagem na PokéAPI (ex.: nº 9001):
+// nesse caso mostra uma Poké Bola no lugar da imagem quebrada
+const FALLBACK_SPRITE = '/favicon.svg'
+
+export function handleSpriteError(event) {
+  const img = event.currentTarget
+  if (!img.src.endsWith(FALLBACK_SPRITE)) img.src = FALLBACK_SPRITE
 }

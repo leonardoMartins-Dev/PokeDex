@@ -1,0 +1,153 @@
+/* Modais de cadastro, edição e exclusão. Usam as variáveis de cada tema (themes/) */
+.mantine-Modal-content.form-modal {
+  color: var(--text);
+  background: var(--surface);
+  font-family: var(--font-body);
+}
+
+.mantine-Modal-header.form-modal-header {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.mantine-Modal-title.form-modal-title {
+  font-family: var(--font-display);
+}
+
+.mantine-Modal-close.form-modal-close {
+  color: var(--text);
+}
+
+.pokemon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.form-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+  border-radius: 8px;
+}
+
+.form-stats legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.form-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.form-input {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 85%, var(--text) 8%);
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+.form-input:focus,
+.form-input:focus-within {
+  border-color: var(--accent);
+}
+
+.form-input:disabled {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 70%, var(--text) 12%);
+  opacity: 1;
+}
+
+.form-pill {
+  color: #fff;
+  background: var(--accent);
+}
+
+.form-dropdown {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.form-option[data-combobox-selected],
+.form-option:hover {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.form-api-error {
+  padding: 10px 12px;
+  color: #fff;
+  background: #c62828;
+  border-radius: 6px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.form-actions button:disabled {
+  cursor: wait;
+}
+
+/* No tema clássico o botão ativo ganha a setinha ▶; nos botões de ação ela não faz sentido */
+.form-actions .filter-button.active::before,
+.dex-actions .filter-button.active::before,
+.toolbar-actions .filter-button.active::before {
+  content: none;
+}
+
+.filter-button.danger {
+  color: #fff;
+  background: #c62828;
+  border-color: #7f1010;
+}
+
+/* Botões de editar/excluir embaixo da Pokédex aberta */
+.dex-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.load-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 56px 0;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.toolbar-actions .result-count {
+  margin: 0;
+}

@@ -1,5 +1,5 @@
 // Dados extras da Pokédex (descrição, categoria, altura e peso) vindos da PokéAPI,
-// já que o JSON local só tem nome, tipos e atributos
+// já que a API (MongoDB) só guarda nome, tipos e atributos
 const API_URL = 'https://pokeapi.co/api/v2'
 
 // Versões de onde sai o texto no visual clássico, em ordem de preferência

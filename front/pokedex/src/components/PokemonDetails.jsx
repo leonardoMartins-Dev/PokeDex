@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Modal } from '@mantine/core'
 import TypeBadge from './TypeBadge'
 import { fetchDexEntry } from '../services/pokeapi'
-import { getSpriteUrl, formatId, mainColor, STAT_LABELS, MAX_STAT } from '../utils/pokemon'
+import { getSpriteUrl, formatId, mainColor, STAT_LABELS, MAX_STAT, handleSpriteError } from '../utils/pokemon'
 import './PokemonDetails.css'
 
 function formatNumber(value) {
@@ -15,7 +15,7 @@ function Pokedex({ pokemon, theme, onClose, onPrev, onNext }) {
   const [entry, setEntry] = useState(null)
   const [failed, setFailed] = useState(false)
 
-  // Descrição, categoria, altura e peso vêm da PokéAPI (o JSON local não tem)
+  // Descrição, categoria, altura e peso vêm da PokéAPI (a API não tem)
   useEffect(() => {
     let ignore = false
     fetchDexEntry(pokemon.id)
@@ -29,6 +29,8 @@ function Pokedex({ pokemon, theme, onClose, onPrev, onNext }) {
   // Setas do teclado navegam entre os Pokémon, como o D-pad
   useEffect(() => {
     function handleKey(event) {
+      // Não navega enquanto o usuário digita (ex.: no formulário de edição aberto por cima)
+      if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return
       if (event.key === 'ArrowLeft') onPrev()
       if (event.key === 'ArrowRight') onNext()
     }
@@ -53,7 +55,7 @@ function Pokedex({ pokemon, theme, onClose, onPrev, onNext }) {
         <div className="dex-screen-frame">
           <div className="dex-screen">
             <span className="dex-number">{formatId(pokemon.id)}</span>
-            <img src={getSpriteUrl(pokemon.id, theme)} alt={pokemon.name} />
+            <img src={getSpriteUrl(pokemon.id, theme)} alt={pokemon.name} onError={handleSpriteError} />
           </div>
         </div>
 
@@ -124,7 +126,7 @@ function Pokedex({ pokemon, theme, onClose, onPrev, onNext }) {
   )
 }
 
-function PokemonDetails({ pokemon, theme, onClose, onPrev, onNext }) {
+function PokemonDetails({ pokemon, theme, onClose, onPrev, onNext, onEdit, onDelete }) {
   // Guarda o último Pokémon aberto para o conteúdo não sumir durante a animação de fechar
   const [lastPokemon, setLastPokemon] = useState(pokemon)
   if (pokemon && pokemon !== lastPokemon) {
@@ -145,14 +147,25 @@ function PokemonDetails({ pokemon, theme, onClose, onPrev, onNext }) {
       transitionProps={{ transition: 'pop', duration: 220 }}
     >
       {current && (
-        <Pokedex
-          key={current.id}
-          pokemon={current}
-          theme={theme}
-          onClose={onClose}
-          onPrev={onPrev}
-          onNext={onNext}
-        />
+        <>
+          <Pokedex
+            key={current.id}
+            pokemon={current}
+            theme={theme}
+            onClose={onClose}
+            onPrev={onPrev}
+            onNext={onNext}
+          />
+          {/* Edição e exclusão pela API */}
+          <div className="dex-actions">
+            <button type="button" className="filter-button active" onClick={() => onEdit(current)}>
+              ✎ Editar
+            </button>
+            <button type="button" className="filter-button active danger" onClick={() => onDelete(current)}>
+              🗑 Excluir
+            </button>
+          </div>
+        </>
       )}
     </Modal>
   )
